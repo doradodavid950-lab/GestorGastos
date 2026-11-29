@@ -218,7 +218,17 @@
     const bs = [...$("filtro").children]; bs.forEach((x, i) => { x.setAttribute("aria-checked", x === b); if (x === b) $("filtro").style.setProperty("--k", i); });
     render();
   };
-  async function salir() { await db.auth.signOut(); location.replace("login.html"); }
+  // Cerrar sesión: antes de salir pregunta con un cuadro (Sí, cerrar sesión / Cancelar). Lo usan los tres botones de salir.
+  function salir() {
+    const dg = $("dg"), f = el("form", "f"); f.noValidate = true;
+    const p = el("p", "", "Se cerrará tu sesión en este dispositivo y tendrás que volver a iniciarla para entrar."); p.style.color = "var(--mut)";
+    const ba = el("div", "ba");
+    const cn = el("button", "btn g", "Cancelar"); cn.type = "button"; cn.onclick = () => cerrarD(dg);
+    const si = el("button", "btn", "Sí, cerrar sesión");
+    ba.append(cn, si); f.append(el("h2", "", "¿Cerrar sesión?"), p, ba);
+    f.onsubmit = async e => { e.preventDefault(); si.disabled = cn.disabled = true; si.textContent = "Cerrando…"; await db.auth.signOut(); location.replace("login.html"); };
+    dg.replaceChildren(f); abrirD(dg); cn.focus();
+  }
   $("salir").onclick = $("salir2").onclick = $("salir3").onclick = salir; // cerrar sesión (riel móvil, encabezado móvil y panel lateral)
 
   // ---------- Modal de transacción ----------
@@ -440,14 +450,6 @@
     $("st-cat").textContent = top ? (catDe(+top[0]) || { nombre: "–" }).nombre : "–";
     $("st-met").textContent = `${S.metas.filter(m => m.monto_ahorrado >= m.monto_objetivo).length} de ${S.metas.length}`;
   }
-  // Sesiones: revoca las sesiones de los demás dispositivos (scope "others"); esta sigue abierta
-  $("p-otros").onclick = async () => {
-    const b = $("p-otros"), t = b.textContent; b.disabled = true; b.textContent = "Cerrando…";
-    const { error } = await db.auth.signOut({ scope: "others" });
-    b.disabled = false; b.textContent = t;
-    if (error) return toast("No se pudo cerrar las otras sesiones.", 1);
-    toast("Listo: se cerró la sesión en los demás dispositivos");
-  };
   // Zona delicada: borra todas las transacciones del usuario (pide un segundo toque; RLS solo deja borrar las tuyas)
   const btnBorrar = $("p-borrar"), txtBorrar = btnBorrar.textContent;
   dosToques(btnBorrar, async () => {
