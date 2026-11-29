@@ -209,8 +209,7 @@
     $("form-completar").style.display = "";
 
     $("btn-salir").addEventListener("click", async () => {
-      await db.auth.signOut();
-      location.replace("login.html");
+      await cerrarSesion();
     });
     $("form-completar").addEventListener("submit", async e => {
       e.preventDefault(); limpiar();
@@ -235,8 +234,7 @@
     if (dest !== "dashboard.html") return location.replace(dest);
 
     $("btn-salir").addEventListener("click", async () => {
-      await db.auth.signOut();
-      location.replace("login.html");
+      await cerrarSesion();
     });
 
     const { data: perfil } = await db.from("perfiles").select("nombre").eq("id", s.user.id).maybeSingle();

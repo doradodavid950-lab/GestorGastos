@@ -226,7 +226,7 @@
     const cn = el("button", "btn g", "Cancelar"); cn.type = "button"; cn.onclick = () => cerrarD(dg);
     const si = el("button", "btn", "Sí, cerrar sesión");
     ba.append(cn, si); f.append(el("h2", "", "¿Cerrar sesión?"), p, ba);
-    f.onsubmit = async e => { e.preventDefault(); si.disabled = cn.disabled = true; si.textContent = "Cerrando…"; await db.auth.signOut(); location.replace("login.html"); };
+    f.onsubmit = async e => { e.preventDefault(); si.disabled = cn.disabled = true; si.textContent = "Cerrando…"; await cerrarSesion(); };
     dg.replaceChildren(f); abrirD(dg); cn.focus();
   }
   $("salir").onclick = $("salir2").onclick = $("salir3").onclick = salir; // cerrar sesión (riel móvil, encabezado móvil y panel lateral)

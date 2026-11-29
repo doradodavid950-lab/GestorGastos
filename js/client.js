@@ -14,3 +14,15 @@ const _almacen = {
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: _almacen }
 });
+
+// Cierra la sesión de este dispositivo y manda al login.
+// 1) Intenta avisar al servidor (máximo 4 s, para no quedar colgado con mala señal).
+// 2) Pase lo que pase, borra la sesión guardada en este dispositivo. Si solo dependiera de signOut(),
+//    un fallo de red dejaría la sesión guardada y el login te devolvería al panel.
+async function cerrarSesion() {
+  try { await Promise.race([db.auth.signOut(), new Promise(r => setTimeout(r, 4000))]); } catch (_) {}
+  [localStorage, sessionStorage].forEach(st => {
+    try { Object.keys(st).filter(k => k.startsWith("sb-")).forEach(k => st.removeItem(k)); } catch (_) {}
+  });
+  location.replace("login.html");
+}
