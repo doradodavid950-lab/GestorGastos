@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un paso más · Bolsillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<main class="auth"><div class="solo"><form class="form" id="form-completar" novalidate style="max-width:none">
+<h1>Un paso más</h1><p class="sub">Para usar Bolsillo necesitamos tu autorización para tratar tus datos personales.</p>
+<p id="msg" class="msg" role="alert"></p>
+<label class="chk"><input type="checkbox" id="mayor"> Soy mayor de 18 años.</label>
+<label class="chk"><input type="checkbox" id="terminos"> <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos personales</a>, y autorizo el tratamiento de mis datos conforme a la Ley 1581 de 2012.</span></label>
+<label class="chk"><input type="checkbox" id="novedades"> Quiero recibir novedades por correo (opcional).</label>
+<button class="btn" id="btn-enviar">Continuar</button>
+<button type="button" class="btn-sec" id="btn-salir">No acepto, cerrar sesión</button>
+</form></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/client.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
