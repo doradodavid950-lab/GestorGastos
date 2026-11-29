@@ -440,6 +440,14 @@
     $("st-cat").textContent = top ? (catDe(+top[0]) || { nombre: "–" }).nombre : "–";
     $("st-met").textContent = `${S.metas.filter(m => m.monto_ahorrado >= m.monto_objetivo).length} de ${S.metas.length}`;
   }
+  // Sesiones: revoca las sesiones de los demás dispositivos (scope "others"); esta sigue abierta
+  $("p-otros").onclick = async () => {
+    const b = $("p-otros"), t = b.textContent; b.disabled = true; b.textContent = "Cerrando…";
+    const { error } = await db.auth.signOut({ scope: "others" });
+    b.disabled = false; b.textContent = t;
+    if (error) return toast("No se pudo cerrar las otras sesiones.", 1);
+    toast("Listo: se cerró la sesión en los demás dispositivos");
+  };
   // Zona delicada: borra todas las transacciones del usuario (pide un segundo toque; RLS solo deja borrar las tuyas)
   const btnBorrar = $("p-borrar"), txtBorrar = btnBorrar.textContent;
   dosToques(btnBorrar, async () => {
