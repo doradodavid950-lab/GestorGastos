@@ -26,3 +26,8 @@ async function cerrarSesion() {
   });
   location.replace("login.html");
 }
+
+// App instalable (PWA): registra el service worker para que el navegador ofrezca "Instalar app".
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(() => {}));
+}
