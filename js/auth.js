@@ -204,6 +204,10 @@
     if (!s) return location.replace("login.html");
     if ((await destino()) === "dashboard.html") return location.replace("dashboard.html");
 
+    // Solo las cuentas nuevas (registro con Google) llegan hasta aquí: recién ahora se muestra el formulario.
+    $("cargando").style.display = "none";
+    $("form-completar").style.display = "";
+
     $("btn-salir").addEventListener("click", async () => {
       await db.auth.signOut();
       location.replace("login.html");
