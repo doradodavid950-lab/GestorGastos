@@ -1,56 +1,145 @@
 <!doctype html>
+<!-- ============ PANEL DE BOLSILLO ============
+ Estructura (de izquierda a derecha):
+  1. .rail  -> riel oscuro con iconos (en el celular pasa a ser la barra inferior)
+  2. .side  -> panel lateral: menú, categorías y tu usuario (se oculta en pantallas chicas)
+  3. .content -> contenido: encabezado + 4 vistas (resumen, libreta, sobres, metas)
+ Los textos y datos los pinta js/app.js; los colores y tamaños están en css/app.css. -->
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6D4DF2"><title>Panel · Bolsillo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/app.css"></head>
+<meta name="theme-color" content="#E9EBEE"><title>Bolsillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/app.css?v=8"></head>
 <body data-page="app"><div class="shell">
-<nav class="nav" aria-label="Principal">
-<div class="brand"><svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect class="lg-bg" width="34" height="34" rx="10"/><path class="lg-fg" d="M10 12h14a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"/><rect class="lg-top" x="12" y="8" width="10" height="5" rx="2.5"/></svg><span>Bolsillo</span></div>
-<button class="ni" data-v="resumen" title="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Resumen</span></button>
-<button class="ni" data-v="movimientos" title="Movimientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Movimientos</span></button>
-<button class="fab" data-a="nueva" aria-label="Añadir transacción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="ni" data-v="presupuestos" title="Presupuestos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Presupuestos</span></button>
-<button class="ni" data-v="metas" title="Metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Metas</span></button>
+
+<!-- 1. RIEL OSCURO: los botones con data-v cambian de vista; data-a="nueva" abre el formulario -->
+<nav class="rail" aria-label="Principal">
+<button class="ni ico" data-v="resumen" title="Resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><button class="ni ico" data-v="movimientos" title="Libreta" aria-label="Libreta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button class="ni ico" data-v="presupuestos" title="Sobres" aria-label="Sobres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></button><button class="ni ico" data-v="metas" title="Metas" aria-label="Metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></button>
+<button class="fab" data-a="nueva" aria-label="Anotar un movimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="sp"></div>
-<button class="ni out" id="salir" title="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Cerrar sesión</span></button>
+<button class="ni ico out" id="salir" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
 </nav>
+
+<!-- 2. PANEL LATERAL: #cats lo llena lateral() en app.js; los números (n-mov...) también -->
+<aside class="side">
+<div class="ws"><span class="wm">B</span><div><b>Bolsillo</b><small>Finanzas personales</small></div></div>
+<p class="lab">Menú</p>
+<div class="menu"><button class="ni" data-v="resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Resumen</span></button><button class="ni" data-v="movimientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Libreta</span><em id="n-mov"></em></button><button class="ni" data-v="presupuestos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Sobres</span><em id="n-pre"></em></button><button class="ni" data-v="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Metas</span><em id="n-met"></em></button></div>
+<p class="lab">Categorías de gasto</p>
+<ul id="cats"></ul>
+<div class="me"><button class="meb" data-v="perfil" aria-label="Abrir mi perfil"><span class="av2" id="u-ini">B</span><div><b id="u-nom">Tú</b><small>Ver y editar perfil</small></div></button><button class="ib" id="salir3" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+</aside>
+
 <main class="content">
-<header class="top"><div><h1 id="saludo">Hola</h1><p class="sub" id="sub">Cargando tus finanzas…</p></div>
-<button class="ib mo" id="salir2" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+<!-- ENCABEZADO: saludo, mes y botón principal -->
+<header class="top"><div><p class="crumb" id="crumb">Bolsillo / Resumen</p><h1 id="saludo">Hola</h1><p class="sub" id="sub"></p></div>
+<div class="mob"><button class="ib mo" data-v="perfil" aria-label="Mi perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button class="ib mo" id="salir2" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
 <div class="acts"><div class="mes" role="group" aria-label="Mes"><button class="ib" id="prev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="mtxt" aria-live="polite"></span><button class="ib" id="next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-<button class="btn add" data-a="nueva"><svg width=18 height=18 style='stroke:#fff;fill:none;stroke-width:2.2' viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir transacción</button></div></header>
+<button class="btn add" data-a="nueva">Anotar movimiento</button></div></header>
+
+<!-- VISTA: RESUMEN -->
 <section id="v-resumen" class="view">
-<div class="stats">
-<div class="card stat hero"><small>Saldo del mes</small><strong id="s-saldo" class="skel">$ 0</strong><span class="pill" id="d-saldo" hidden></span></div>
-<div class="card stat"><small>Ingresos</small><strong id="s-ing" class="skel">$ 0</strong><span class="pill" id="d-ing" hidden></span></div>
-<div class="card stat"><small>Gastos</small><strong id="s-gas" class="skel">$ 0</strong><span class="pill" id="d-gas" hidden></span></div>
-<div class="card stat"><small>Ahorrado en metas</small><strong id="s-aho" class="skel">$ 0</strong><span class="sub" id="d-aho"></span></div>
+<div class="panel hero">
+<header class="ph"><b>Gasto de cada día</b><span class="lg"><i></i>Salió</span><span class="un" id="unidad"></span></header>
+<div class="hgrid">
+<div class="kpi"><small>Te quedan</small><strong id="s-saldo" class="skel">$ 0</strong><span class="pill" id="d-saldo" hidden></span><p id="h-dia"></p>
+<dl><div><dt>Entró</dt><dd id="s-ing">$ 0</dd><span class="pill" id="d-ing" hidden></span></div>
+<div><dt>Salió</dt><dd id="s-gas">$ 0</dd><span class="pill" id="d-gas" hidden></span></div>
+<div><dt>En metas</dt><dd id="s-aho">$ 0</dd><small id="d-aho"></small></div></dl></div>
+<div class="dots" id="dots" role="img" aria-label="Gasto de cada día del mes"></div></div>
+<div class="insight"><span id="insight"></span><button class="btn" data-a="nueva">Anotar un gasto</button></div>
 </div>
-<div class="grid">
-<div class="card"><h2>Flujo de dinero<span class="lg"><span><i style="background:var(--p)"></i>Ingresos</span><span><i style="background:var(--p2)"></i>Gastos</span></span></h2><div class="flow"><div class="gl"></div><div class="cols" id="flow"></div></div></div>
-<div class="card"><h2>Gastos por categoría</h2><div id="donut"></div></div>
-<div class="card"><h2>Últimos movimientos<button class="btn g" data-v="movimientos" style="min-height:34px;padding:0 14px">Ver todos</button></h2><ul id="recent"></ul></div>
-<div class="card"><h2>Metas de ahorro</h2><div id="metas"></div></div>
+<div class="row2">
+<section class="panel"><header class="ph"><b>Sobres</b><button class="lnk" data-v="presupuestos">Ver todos</button></header><ul id="sobres"></ul></section>
+<section class="panel"><header class="ph"><b>Te toca a ti</b><span class="badge" id="n-rev">0</span></header><ul id="revisar"></ul></section>
+</div>
+<div class="row2 b">
+<section class="panel"><header class="ph"><b>Últimas anotaciones</b><button class="lnk" data-v="movimientos">Ver libreta</button></header><ul id="recent"></ul></section>
+<section class="panel"><header class="ph"><b>Metas</b><button class="lnk" data-v="metas">Ver metas</button></header><div id="metas"></div></section>
 </div></section>
+
+<!-- VISTA: LIBRETA (todas las transacciones del mes) -->
 <section id="v-movimientos" class="view" hidden>
-<div class="bar2"><div class="seg" id="filtro" style="--n:3" role="radiogroup" aria-label="Filtrar"><button role="radio" aria-checked="true" data-f="todas">Todas</button><button role="radio" aria-checked="false" data-f="ingreso">Ingresos</button><button role="radio" aria-checked="false" data-f="gasto">Gastos</button></div></div>
-<div class="card"><ul id="lista"></ul></div></section>
-<section id="v-presupuestos" class="view" hidden><div class="card" id="presu"></div></section>
-<section id="v-metas" class="view" hidden><div class="bar2"><button class="btn" id="nmeta">+ Nueva meta</button></div><div class="mg" id="mgrid"></div></section>
+<div class="bar2"><div class="seg" id="filtro" style="--n:3" role="radiogroup" aria-label="Filtrar"><button role="radio" aria-checked="true" data-f="todas">Todo</button><button role="radio" aria-checked="false" data-f="ingreso">Lo que entró</button><button role="radio" aria-checked="false" data-f="gasto">Lo que salió</button></div></div>
+<div class="panel"><ul id="lista"></ul></div></section>
+<!-- VISTA: SOBRES (límites por categoría) -->
+<section id="v-presupuestos" class="view" hidden><div class="panel" id="presu"></div></section>
+<!-- VISTA: METAS (se llena con metasVista) -->
+<section id="v-metas" class="view" hidden><div class="bar2"><button class="btn" id="nmeta">Crear una meta</button></div><div class="mg" id="mgrid"></div></section>
+
+<!-- VISTA: PERFIL. Orden: tarjeta de identidad, estadísticas, formulario de datos y columna derecha (contraseña, privacidad, zona delicada).
+     perfilVista() rellena los datos, actividad() calcula las estadísticas y el resto de la lógica está en app.js (sección PERFIL). -->
+<section id="v-perfil" class="view" hidden>
+<!-- Identidad -->
+<div class="panel pcard">
+<span class="av3 xl" id="p-ini">B</span>
+<div class="pid"><h2 id="p-nom2">Tu nombre</h2><p id="p-correo2"></p>
+<div class="chips"><span class="chip" id="ch-desde"><i></i>Miembro</span><span class="chip" id="ch-mon"></span><span class="chip" id="ch-prov"></span><span class="chip" id="ch-edad"><i></i>Mayor de 18 años</span></div></div>
+</div>
+<!-- Estadísticas de uso: las calcula actividad() con todo tu historial -->
+<div class="tiles" id="stats">
+<div class="tile"><small>Movimientos anotados</small><b id="st-mov">–</b></div>
+<div class="tile"><small>Días con anotaciones</small><b id="st-dias">–</b></div>
+<div class="tile"><small>Total que entró</small><b id="st-ing">–</b></div>
+<div class="tile"><small>Total que salió</small><b id="st-gas">–</b></div>
+<div class="tile"><small>Categoría que más usas</small><b id="st-cat">–</b></div>
+<div class="tile"><small>Metas cumplidas</small><b id="st-met">–</b></div>
+</div>
+<div class="pgrid">
+<!-- Tus datos: se guardan en la tabla "perfiles" (nombre, telefono, ciudad, ocupacion, moneda, acepto_novedades) -->
+<form class="panel pf" id="f-perfil" novalidate>
+<header class="ph"><b>Tus datos</b></header>
+<div><label for="p-nombre">Nombre completo</label><input id="p-nombre" maxlength="80" autocomplete="name" placeholder="Nombre y apellido"></div>
+<div><label for="p-correo">Correo de acceso</label><input id="p-correo" readonly tabindex="-1"><small class="hint">Es con lo que entras a Bolsillo, por eso no se cambia desde aquí.</small></div>
+<div class="two"><div><label for="p-tel">Teléfono (opcional)</label><input id="p-tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="+57 300 000 0000"></div>
+<div><label for="p-ciudad">Ciudad (opcional)</label><input id="p-ciudad" maxlength="60" autocomplete="address-level2" placeholder="Pasto"></div></div>
+<div><label for="p-ocu">A qué te dedicas (opcional)</label><input id="p-ocu" maxlength="60" placeholder="Estudiante, independiente…"></div>
+<div><label for="p-moneda">Moneda</label><select id="p-moneda"><option value="COP">Peso colombiano (COP)</option><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option><option value="MXN">Peso mexicano (MXN)</option><option value="ARS">Peso argentino (ARS)</option><option value="PEN">Sol peruano (PEN)</option><option value="CLP">Peso chileno (CLP)</option><option value="BRL">Real (BRL)</option></select></div>
+<label class="sw"><input type="checkbox" id="p-nov"><span class="trk" aria-hidden="true"></span>Quiero recibir novedades por correo</label>
+<p class="msg" id="p-msg" role="alert"></p>
+<button class="btn" id="p-guardar">Guardar cambios</button>
+</form>
+<div class="pcol">
+<!-- Contraseña: solo aparece si entras con correo (con Google la maneja Google) -->
+<form class="panel pf" id="f-clave" novalidate>
+<header class="ph"><b>Contraseña</b></header>
+<div><label for="p-c1">Nueva contraseña</label><input type="password" id="p-c1" autocomplete="new-password" maxlength="72" placeholder="Mínimo 8 caracteres"></div>
+<div><label for="p-c2">Repite la contraseña</label><input type="password" id="p-c2" autocomplete="new-password" maxlength="72"></div>
+<p class="hint">Mínimo 8 caracteres, una mayúscula y un número.</p>
+<p class="msg" id="c-msg" role="alert"></p>
+<button class="btn g" id="c-guardar">Cambiar contraseña</button>
+</form>
+<!-- Privacidad: términos aceptados, descarga de tus datos y cómo pedir que los eliminen -->
+<section class="panel pf">
+<header class="ph"><b>Privacidad y datos</b></header>
+<p class="hint" id="p-terms"></p>
+<p class="hint"><a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="privacidad.html" target="_blank" rel="noopener">Política de datos</a></p>
+<button class="btn g" id="p-export" type="button">Descargar mis datos</button>
+<p class="hint">¿Quieres eliminar tu cuenta y tus datos? Escríbenos a <a href="mailto:doradodavid950@gmail.com?subject=Eliminar%20mi%20cuenta%20de%20Bolsillo">doradodavid950@gmail.com</a> y lo hacemos.</p>
+</section>
+<!-- Zona delicada: acciones que no se pueden deshacer (piden un segundo toque para confirmar) -->
+<section class="panel pf danger">
+<header class="ph"><b>Zona delicada</b></header>
+<p class="hint">Borra todos tus movimientos de la libreta. No se puede deshacer. Tus categorías, sobres y metas se conservan.</p>
+<button class="btn g" id="p-borrar" type="button">Borrar mis movimientos</button>
+</section>
+</div></div></section>
 </main></div>
-<dialog id="dg" aria-label="Formulario"></dialog>
+
+<!-- FORMULARIO DE TRANSACCIÓN (nueva o editar) -->
 <dialog id="dlg" aria-labelledby="dt"><form class="f" id="ftx" novalidate>
 <h2 id="dt">Nueva transacción</h2>
-<div class="seg" id="tipo" style="--n:2" role="radiogroup" aria-label="Tipo"><button type="button" role="radio" aria-checked="true" data-t="gasto">Gasto</button><button type="button" role="radio" aria-checked="false" data-t="ingreso">Ingreso</button></div>
+<div class="seg" id="tipo" style="--n:2" role="radiogroup" aria-label="Tipo"><button type="button" role="radio" aria-checked="true" data-t="gasto">Salió</button><button type="button" role="radio" aria-checked="false" data-t="ingreso">Entró</button></div>
 <div><label for="monto">Monto</label><input id="monto" inputmode="numeric" placeholder="0" autocomplete="off"></div>
 <div class="two"><div><label for="cat">Categoría</label><select id="cat"></select></div><div><label for="fecha">Fecha</label><input type="date" id="fecha"></div></div>
 <div class="two"><div><label for="met">Método</label><select id="met"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="otro">Otro</option></select></div><div><label for="nota">Nota</label><input id="nota" maxlength="200" placeholder="Opcional"></div></div>
 <p class="msg" id="fmsg" role="alert"></p>
 <div class="ba"><button type="button" class="btn g" id="cancel">Cancelar</button><button class="btn" id="guardar">Guardar</button></div>
 </form></dialog>
+<!-- FORMULARIO GENÉRICO: lo arma modal() en app.js (límites, metas, aportes) -->
+<dialog id="dg" aria-label="Formulario"></dialog>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js"></script><script src="js/client.js"></script><script src="js/app.js"></script>
+<script src="js/config.js?v=8"></script><script src="js/client.js?v=8"></script><script src="js/app.js?v=8"></script>
 </body></html>
